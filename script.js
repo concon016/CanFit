@@ -1,3 +1,24 @@
+// ===== Scroll progress bar =====
+(function initScrollProgress() {
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  document.body.prepend(bar);
+  window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = pct + "%";
+  });
+})();
+
+// ===== Tab title trick =====
+(function initTabTitleTrick() {
+  const originalTitle = document.title;
+  document.addEventListener("visibilitychange", () => {
+    document.title = document.hidden ? "Seni bekliyoruz!" : originalTitle;
+  });
+})();
+
 // ===== Mobile nav toggle =====
 (function initNavToggle() {
   const toggle = document.getElementById("navToggle");
