@@ -216,8 +216,9 @@ p { color: var(--gray); margin: 0 0 16px; }
   width: 480px; height: 480px;
   border-radius: 50%;
   background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
-  top: 10%;
-  left: 60%;
+  top: 0;
+  left: 0;
+  transform: translate(calc(60vw - 240px), calc(10vh - 240px));
   pointer-events: none;
   filter: blur(10px);
 }
